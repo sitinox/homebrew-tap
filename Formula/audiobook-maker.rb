@@ -3,9 +3,9 @@ class AudiobookMaker < Formula
 
   desc "Accessible audiobook converter using macOS voices"
   homepage "https://github.com/sitinox/audiobook-maker"
-  url "https://github.com/sitinox/audiobook-maker/releases/download/v2.0.0/audiobook_maker-2.0.0.tar.gz"
-  version "2.0.0"
-  sha256 "27d851e25df5affa4a56a7db6b878e6cc174b3c0ff26f001533ab463ef763ee8"
+  url "https://github.com/sitinox/audiobook-maker/releases/download/v2.0.1/audiobook_maker-2.0.1.tar.gz"
+  version "2.0.1"
+  sha256 "ab20f80c6a18158a0b3f12404e4d6c7a693ba37a7425c6a8f61f41e0ffd70ff7"
   license "MIT"
 
   depends_on :macos
@@ -67,8 +67,10 @@ class AudiobookMaker < Formula
 
   test do
     ENV["HOME"] = testpath.to_s
+    ENV["AUDIOBOOK_MAKER_SETTINGS_FILE"] = (testpath/"settings.json").to_s
     assert_equal "v#{version}", shell_output("#{bin}/audiobook --version").strip
-    assert_match "--verbosity", shell_output("#{bin}/audiobook --help")
+    assert_match "--show-settings", shell_output("#{bin}/audiobook --help")
+    assert_match "Project folder", shell_output("#{bin}/audiobook --show-settings")
     system libexec/"bin/python", "-c", "import AppKit, bs4, docx, lxml.etree"
   end
 end
