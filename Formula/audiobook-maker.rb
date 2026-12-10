@@ -8,7 +8,6 @@ class AudiobookMaker < Formula
   sha256 "ab20f80c6a18158a0b3f12404e4d6c7a693ba37a7425c6a8f61f41e0ffd70ff7"
   license "MIT"
 
-  depends_on :macos
   depends_on "ffmpeg"
   depends_on "poppler"
   depends_on "python@3.14"
